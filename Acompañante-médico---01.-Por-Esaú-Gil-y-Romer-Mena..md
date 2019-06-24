@@ -108,9 +108,10 @@ Las salidas del circuito de adquisición van conectadas a las entradas del DEMOQ
 A continuación, los códigos empleados para programar nuestro DEMOQE128:
 
 1. [main.c](https://github.com/EsauGil/Proyecto-2/blob/master/main.c)
+
 2. [Events.c](https://github.com/EsauGil/Proyecto-2/blob/master/Events.c)
 
-Sobre la tarjeta DEMOQE128, ya se explicaron sus caracteristicas en el informe anterior, por ello continuamos con el protocolo de comunicación.
+Sobre la tarjeta DEMOQE128, ya se explicaron sus características en el [informe anterior](https://github.com/EsauGil/Proyecto-1/wiki/Osciloscopio-Digital-Esa%C3%BA-Gil-y-Romer-Mena), por ello continuamos con el protocolo de comunicación.
 
 ## Protocolo de comunicación:
 
