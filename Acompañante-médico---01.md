@@ -104,8 +104,10 @@ Para mayor detalle sobre las pruebas del circuito de adquisición, puede visuali
 
 Las salidas del circuito de adquisición van conectadas a las entradas del DEMOQE128 para ser procesadas. La señal correspondiente al canal analógico luego de ser tomada, pasa a través del conversor analógico digital para ser enviadas a través del puerto serial mediante un protocolo de comunicación a la computadora, para luego ser procesada la data por la aplicación hecha en Processing. Sin embargo, entre las condiciones de diseño se pedía la implementación de un filtro digital en el DEMOQE128. La opción elegida por nosotros fue un filtro FIR de orden 16, y el mismo se activa o desactiva pulsando un botón en el DEMOQE128, así que, si el filtro esta implementado, la señal pasa del ADC al filtro y luego de allí al empaquetado y luego es transmitida por el puerto serial.
 
-Insertar main.c
-Event.c
+A continuación, los códigos empleados para programar nuestro DEMOQE128:
+
+1. [main.c](https://github.com/EsauGil/Proyecto-2/blob/master/main.c)
+2. [Events.c](https://github.com/EsauGil/Proyecto-2/blob/master/Events.c)
 
 Sobre la tarjeta DEMOQE128, ya se explicaron sus caracteristicas en el informe anterior, por ello continuamos con el protocolo de comunicación.
 
@@ -129,5 +131,59 @@ Descripción:
 •	D1: bit del primer canal digital.
 •	D2: bit del segundo canal digital.
 •	An: bits que conforman el canal analógico, el cual es de 16 bits. Los bits más significativos son los que tienen menor subíndice, n=1, 2, 3…, 16.
+
+## Interfaz gráfica: Aplicación hecha con Processing.
+
+Una vez hemos enviado la información correspondiente a los 3 sensores desde el DEMOQE128, esta es recibida a través del puerto serial de la computadora.
+
+Nuestra aplicación, realizada con Processing, recibe la información enviada a través del puerto serial desde el DEMOQE128, el cual envía un byte a la vez, y para ello verifica que efectivamente el paquete que se vaya a mandar, se haya enviado y que quede el puerto serial libre para poder hacer el próximo envío de paquetes.
+
+Una vez comienza a recibir datos la aplicación, a través del puerto serial, verifica que el primer bit del byte recibido sea un uno, es decir, que el número recibido sea mayor que 127 en formato binario, debe ser mayor que 10000000, cuando esa condición se cumple, se comienza a recibir la trama de datos y se colocan en orden los 3 bytes recibidos.
+
+Tras la recepción de datos, se realizan una serie de operaciones lógicas: shifts (<< o >>), and (&) y or (|) y de operaciones matemáticas de multiplicación o división por una constante para escalar de manera correcta la data adquirida, que permiten separar y agrupar el conjunto de datos correspondientes a cada canal, lo que se corresponde con el desentramado. 
+
+Este desentramado nos permite obtener la data del sensor analógico, la cual está formada por 16bits, y la de los dos sensores digitales, que vienen cada uno en un bit.
+
+Toda esta data recibida va a ser operada para poder mostrar la información al usuario del Acompañante médico – 01.
+A continuación, una foto de la interfaz:
+ 
+![](https://github.com/EsauGil/Proyecto-2/blob/master/interfaz_projecto_2.JPG)
+ 
+Interfaz gráfica del Acompañante médico – 01
+
+La interfaz mide 500*600 pixeles y consta de:
+
+1.	Pantalla de 500*200 pixeles, la cual va a graficar la señal recibida del acelerómetro, para indicar el movimiento del paciente y si ha sufrido o no una caída.
+
+2.	Mensaje 1: Luces Habitación: On – Off. Indica si las luces de la habitación del paciente están encendidas o no, esto se simula a través del switch digital. 
+
+3.	Mensaje 2: Paciente sufrió caída: Si – No. Las caídas se simulan con el acelerómetro, para ello, se estableció un número de comparación, donde, si la variable caída es menor a 63, entonces indica que la caída se ha producido, en caso contrario marca no. El número 63 se obtuvo tras realizar una serie de pruebas en el laboratorio, simulando las caídas que podría sufrir un paciente, y se llegó a la conclusión de que ese era un valor que cumplía con los requerimientos. Entre las pruebas realizadas tenemos, subir y bajar escaleras, simuladas con una silla. Brincos, agacharse, caminar, etc. 
+
+En este punto es importante destacar que se tomó en cuenta la necesidad de emitir una alarma sonora cuando el paciente sufriera una caída, de hecho, estas líneas de código existen y están comentadas en el código de la aplicación puesto que Processing tiene un retardo cuando reproduce las canciones y, sumado a la cantidad de información que maneja la aplicación, esta se puso sumamente lenta y por ello se decidió no implementar esta alarma.
+
+Otro punto a destacar es que, en los detectores de caídas disponibles en el mercado, se utilizan varios sensores para determinar si la caída efectivamente se produjo, no uno como utilizamos nosotros, que fue el acelerómetro, del cual tomamos la señal del eje Z para tomar solo la variación de la altura, la cual se observa en el osciloscopio como un pico negativo.
+
+4.	Mensaje 3: Habitación ocupada: Si – No. Esto lo simulamos a través del ultrasonido. Para ello, establecimos una distancia de referencia, en la cual el ancho del pulso sería de 24 pixeles, lo cual representaba 2,07 metros aproximadamente. La fórmula para el cálculo de la distancia es: 
+
+X = ancho del pulso*500/5800
+
+Un pulso de ancho 24, da 2,07 m como ya mencionamos.
+
+Teniendo este valor como referencia, al captar un pulso de menor ancho, nuestro programa indica que hay presencia en la habitación.
+
+Para los casos de los sensores digitales, los cuales envían señales que son uno (1) o cero (0), debimos activar banderas para poder medir, en el caso del ultrasonido, el ancho del pulso, y en el caso del switch, si este había sido pulsado o no, y para saber en qué condición se estaba, si en uno o en cero, lo que nos indicaría que mensaje se iba a mostrar en la pantalla de la interfaz.
+ 
+El tamaño del arreglo que se va a llenar para ser graficado es de 500, que se corresponde con el largo de la pantalla. De hecho, el proceso de adquisición de data y de desempaquetado se realiza unas 500 veces y al llegar a este número, una variable usada como flag se activa y se detiene la recepción de data para imprimir los arreglos de data obtenidos si alguno de estos canales se encuentra activado, luego de eso, se reinicia el contador de los arreglos a 0 y se habilita la recepción de data a través del puerto serial, se limpia el buffer y se repite el proceso.
+
+Aquí una imagen de la interfaz en funcionamiento:
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Interfaz%20gr%C3%A1fica.jpg)
+
+Aquí le agregamos un botón de reset (el rojo) para poder desactivar la alerta de caída del paciente, lo que indica que ya alguien está al tanto de la caída del paciente y ha ido a socorrerlo.
+
+A continuación, los enlaces al código hecho en Processing y a la carpeta data, que contiene los tipos de letras implementados en el código y la melodía empleada para la alarma.
+
+•	[Proyecto_2](https://github.com/EsauGil/Proyecto-2/blob/master/Proyecto_2.pde)
+•	[data](https://github.com/EsauGil/Proyecto-2/blob/master/data.zip)
 
 
