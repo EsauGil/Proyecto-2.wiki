@@ -38,7 +38,7 @@ Switch vista 1
 
 Switch vista 2
 
-•	SRF04 - Ultra-Sonic Ranger by Devantech
+•	SRF05 - Ultra-Sonic Ranger by Devantech
 
 ![](https://github.com/EsauGil/Proyecto-2/blob/master/Ultrasonido.JPG)
 
