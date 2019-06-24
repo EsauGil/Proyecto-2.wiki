@@ -19,6 +19,7 @@ A continuación, una imagen del circuito de adquisición completo:
 Circuito regulador de 3V, esquemático:
 
 Colocar imagen de la simulación del circuito de 3V.
+
 2-	Otra de las modificaciones que debimos realizar, en el caso del acelerómetro fue colocarle un filtro pasa bajos, puesto que era necesario para mejorar la calidad de la data que estábamos adquiriendo a través del sensor. La relación empleada para ello fue 1/2πRC = F, el valor de R suministrado fue 8,5KΩ y C =100nf.
 
 ## Sensores utilizados:
@@ -184,6 +185,7 @@ Aquí le agregamos un botón de reset (el rojo) para poder desactivar la alerta 
 A continuación, los enlaces al código hecho en Processing y a la carpeta data, que contiene los tipos de letras implementados en el código y la melodía empleada para la alarma.
 
 •	[Proyecto_2](https://github.com/EsauGil/Proyecto-2/blob/master/Proyecto_2.pde)
+
 •	[data](https://github.com/EsauGil/Proyecto-2/blob/master/data.zip)
 
 
