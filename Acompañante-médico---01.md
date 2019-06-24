@@ -1,6 +1,9 @@
 # Funcionamiento:
+
 # Circuito de adquisición:
+
 Nuestro Acompañante médico – 01 tiene como primera etapa de funcionamiento un circuito de adquisición. Este, es básicamente el mismo circuito de adquisición que se empleó en el primer proyecto para el osciloscopio digital. De hecho, para poder comprobar el funcionamiento de los sensores, y saber cómo se podía enviar la data a la computadora, conectamos los sensores a los canales analógico y digitales de nuestro osciloscopio digital. Aunque el sistema de adquisición fue prácticamente el mismo, tuvimos que hacer algunas modificaciones:
+
 1-	El acelerómetro funciona con un voltaje de alimentación de 3V, por lo cual debimos colocar un circuito regulador de 3V para poder alimentarlo. Este regulador fue implementado utilizando un LM317T.
 
 ![](https://github.com/EsauGil/Proyecto-2/blob/master/regulador-lm317t.jpg)
@@ -9,7 +12,9 @@ Diagrama de pines del LM317
 
 Imagen fuente: electronicoscaldas.com
 
-A continuación, una imagen del circuito completo de adquisición: insertar foto
+A continuación, una imagen del circuito de adquisición completo: 
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Circuito%20de%20adquisici%C3%B3n.jpg)
 
 Circuito regulador de 3V, esquemático:
 
@@ -17,10 +22,20 @@ Colocar imagen de la simulación del circuito de 3V.
 2-	Otra de las modificaciones que debimos realizar, en el caso del acelerómetro fue colocarle un filtro pasa bajos, puesto que era necesario para mejorar la calidad de la data que estábamos adquiriendo a través del sensor. La relación empleada para ello fue 1/2πRC = F, el valor de R suministrado fue 8,5KΩ y C =100nf.
 
 ## Sensores utilizados:
+
 ## Digitales:
+
 •	Switch on – off
 
 Como ya mencionamos, uno de los sensores digitales utilizados fue un Switch on – off, el mismo tiene tres patas, de las cuales una es referencia, otra es normalmente cerrado, y la otra es normalmente abierto. La referencia la colocamos a tierra, puesto que el chip de entrada del canal digital del osciloscopio es un inversor, y la pata de normalmente abierto está conectada a la entrada del canal digital del osciloscopio. 
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/switch1.jpg)
+
+Switch vista 1
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/switch2.jpg)
+
+Switch vista 2
 
 •	SRF04 - Ultra-Sonic Ranger by Devantech
 
@@ -35,9 +50,18 @@ Este ultrasonido nos permite detectar la presencia de un objeto y la distancia a
 Diagrama de conexiones del ultrasonido
 
 Entre sus características tenemos:
+
 •	El valor del voltaje de alimentación es de +5V
 •	El máximo rango que puede manejar es de 10,7 metros
 •	El rango mínimo es de 26 Cms
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Ultrasonido1.jpg)
+
+Ultrasonido, vista frontal
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Ultrasonido2.jpg)
+
+Ultrasonido, vista posterior
 
 ## Analógicos.
 
@@ -55,9 +79,16 @@ Nuestro chip estaba conectado en una tarjeta de prueba AN3109.
 
 Tarjeta de evaluación para el acelerómetro
 
-En nuestro caso, el chip que estaba conectado era el MMA7260Q, sin embargo, la conexión es exactamente la misma que la de la imagen superior:
+El chip que estaba conectado era el MMA7260Q, sin embargo, la conexión es exactamente la misma que la de la imagen superior:
 
-INSERTAR FOTO DEL ACELEROMETRO EN WHATSAPP
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Aceler%C3%B3metro1.jpg)
+
+Acelerómetro, vista frontal
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Aceler%C3%B3metro2.jpg)
+
+Acelerómetro, vista posterior
+
 
 Entre las características de nuestro acelerómetro tenemos:
 
