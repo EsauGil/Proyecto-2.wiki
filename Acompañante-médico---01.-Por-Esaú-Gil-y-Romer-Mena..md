@@ -18,7 +18,13 @@ A continuación, una imagen del circuito de adquisición completo:
 
 Circuito regulador de 3V, esquemático:
 
-Colocar imagen de la simulación del circuito de 3V.
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Circuito%20esquematico%20de%20la%20fuente%20de%203V.JPG)
+
+A continuación, la imagen de los resultados obtenidos en la simulación, donde se constata que efectivamente el voltaje obtenido es de 3V:
+
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Simulaci%C3%B3n%20Fuente%20de%203V.JPG)
+
+En este enlace puede consultar el archivo de [simulación](https://github.com/EsauGil/Proyecto-2/blob/master/Simulacion%20Fuente%20de%203V%20Multisim%2012.ms12) de Multisim 12.
 
 2-	Otra de las modificaciones que debimos realizar, en el caso del acelerómetro fue colocarle un filtro pasa bajos, puesto que era necesario para mejorar la calidad de la data que estábamos adquiriendo a través del sensor. La relación empleada para ello fue 1/2πRC = F, el valor de R suministrado fue 8,5KΩ y C =100nf.
 
