@@ -46,15 +46,17 @@ Tarjeta del ultrasonido
 
 Este ultrasonido nos permite detectar la presencia de un objeto y la distancia a la que el mismo esta del ultrasonido. Para ello emplea un sonar, envía una señal y luego la recibe, y de acuerdo al tamaño de la distancia a la que está el objeto frente al sensor es el ancho del pulso que emite el sensor. Como Trigger debe colocársele una señal, que en nuestro caso era una señal de baja frecuencia. 
 
-![](https://github.com/EsauGil/Proyecto-2/blob/master/Diagrama%20de%20las%20conexiones%20del%20ultrasonido.JPG)
+![](https://github.com/EsauGil/Proyecto-2/blob/master/Diagrama%20de%20las%20conexiones%20del%20ultrasonido%20SRF05.jpg)
 
 Diagrama de conexiones del ultrasonido
 
 Entre sus características tenemos:
 
 •	El valor del voltaje de alimentación es de +5V
-•	El máximo rango que puede manejar es de 10,7 metros
-•	El rango mínimo es de 26 Cms
+
+•	El máximo rango que puede manejar es de 4 metros
+
+•	El rango mínimo es de 1,7 cms
 
 ![](https://github.com/EsauGil/Proyecto-2/blob/master/Ultrasonido1.jpg)
 
