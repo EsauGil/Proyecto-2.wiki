@@ -32,7 +32,7 @@ En este enlace puede consultar el archivo de [simulación](https://github.com/Es
 
 ## Digitales:
 
-•	Switch on – off
+•	### Switch on – off
 
 Como ya mencionamos, uno de los sensores digitales utilizados fue un Switch on – off, el mismo tiene tres patas, de las cuales una es referencia, otra es normalmente cerrado, y la otra es normalmente abierto. La referencia la colocamos a tierra, puesto que el chip de entrada del canal digital del osciloscopio es un inversor, y la pata de normalmente abierto está conectada a la entrada del canal digital del osciloscopio. 
 
@@ -44,7 +44,7 @@ Switch vista 1
 
 Switch vista 2
 
-•	SRF05 - Ultra-Sonic Ranger by Devantech
+•	### SRF05 - Ultra-Sonic Ranger by Devantech
 
 ![](https://github.com/EsauGil/Proyecto-2/blob/master/Ultrasonido.JPG)
 
